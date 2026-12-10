@@ -21,6 +21,10 @@
 
 ---
 
+> **需要同时管理抖音 + 小红书 + 视频号 + X / TikTok / YouTube 等 22 个平台？**
+> 作者已将这套多平台浏览器隔离与 AI Agent 能力升级为 **[Freepost](https://freepost.io/zh/channels/douyin)**：支持 Mac/Win 原生桌面端本机隔离与 7×24 云端浏览器、多账号矩阵防关联、24 项官方 MCP 工具、定时排期与评论统一收口（免费版即含 2 账号与全部 MCP/CLI）。
+> 单平台命令行（搜索 / 无水印下载 / 热榜 / 直播录制）继续免费使用本仓库 `dy-cli`；多平台矩阵与官方 MCP 见 [freepost.io/zh](https://freepost.io/zh) 或开源客户端 [Youhai020616/freepost-agent](https://github.com/Youhai020616/freepost-agent)。
+
 <p align="center">
   <img src="./demo.gif" alt="dy-cli 演示" width="800">
 </p>
@@ -254,6 +258,13 @@ CI 在 Python 3.10 / 3.12 上运行 lint 与测试。
 ## 免责声明
 
 本项目基于抖音网页端逆向接口与浏览器自动化实现，目前处于 **Alpha** 阶段，仅供学习与研究使用。接口可能随平台更新而失效；自动化操作存在账号风控风险。请遵守抖音用户协议，使用后果自行承担。
+
+## 与 Freepost 的区别（怎么选）
+
+| 场景 | 推荐工具 |
+|------|----------|
+| 抖音单平台搜索、无水印下载、热榜监控、直播录制 | **`dy-cli`（本仓库）** — 永久开源免费，纯命令行即装即用 |
+| 抖音 + 小红书 + 视频号 + X/TikTok/YouTube 等 22 平台矩阵发布、多号防关联、桌面端/云端隔离、24 项官方 MCP 工具与人工审批流 | **[Freepost](https://freepost.io/zh/channels/douyin)**（开源 CLI/MCP：[freepost-agent](https://github.com/Youhai020616/freepost-agent)） |
 
 ## 许可证
 
