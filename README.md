@@ -16,14 +16,16 @@
   <a href="#命令">命令</a> •
   <a href="#配置">配置</a> •
   <a href="#面向-ai-agent-的结构化输出">Agent 输出</a> •
+  <a href="./README.en.md">English</a> •
   <a href="./LICENSE">许可证</a>
 </p>
 
 ---
 
-> **需要同时管理抖音 + 小红书 + 视频号 + X / TikTok / YouTube 等 22 个平台？**
-> 作者已将这套多平台浏览器隔离与 AI Agent 能力升级为 **[Freepost](https://freepost.io/zh/channels/douyin)**：支持 Mac/Win 原生桌面端本机隔离与 7×24 云端浏览器、多账号矩阵防关联、24 项官方 MCP 工具、定时排期与评论统一收口（免费版即含 2 账号与全部 MCP/CLI）。
-> 单平台命令行（搜索 / 无水印下载 / 热榜 / 直播录制）继续免费使用本仓库 `dy-cli`；多平台矩阵与官方 MCP 见 [freepost.io/zh](https://freepost.io/zh) 或开源客户端 [Youhai020616/freepost-agent](https://github.com/Youhai020616/freepost-agent)。
+> **「本地搜热榜/下素材 + 托管发 22 平台」最佳组合：**
+> 本仓库 `dy-cli`（MIT 开源）专注抖音单平台本地搜索（`dy search --json-output`）、热榜 Top 50 监控（`dy trending`）、无水印下载、直播录制与创作者数据采集；如果你需要**多账号隔离、合盖 7×24 定时发布、先审后发草稿锁，或把一条竖屏视频/图文同步改写发布到抖音 + 小红书 + 视频号 + TikTok / YouTube / X 等 22 个中文与全球平台**，作者已将其升级为 **[Freepost](https://freepost.io/zh/channels/douyin)**：
+> - **永久 `$0` Free 版**：含 2 账号（支持同平台 2 个抖音号）、每月 30 次建帖、免费 Mac/Win/Linux 桌面端执行，及不限额 **13 个核心发布/预检/定时/素材 MCP 工具**（另含只读养号状态查询）；**Pro（`$29/月`）**解锁完整 **29 个 MCP 工具**（只读浏览养号、人工审批评论收件箱、跨平台数据周报与主页装修）；需要合盖 7×24 定时可在任意套餐按需加购 **`$5/号/月`（年付 `$4/月`）** 云端托管席位。
+> - **延伸指南与免费工具**：[dy-cli + Freepost MCP 抖音热点调研到先审后发全链路指南](https://freepost.io/zh/blog/dy-cli-freepost-mcp-douyin-research-to-publish) · [6 款抖音 MCP 与自动化发布工具横评](https://freepost.io/zh/alternatives/douyin-mcp) · [抖音 / 小红书 / 视频号规则对比](https://freepost.io/zh/blog/douyin-vs-xiaohongshu-vs-wechat-channels) · [免费多平台规则预检工具](https://freepost.io/zh/tools/platform-checker) · 开源客户端 [Youhai020616/freepost-agent](https://github.com/Youhai020616/freepost-agent)。
 
 <p align="center">
   <img src="./demo.gif" alt="dy-cli 演示" width="800">
@@ -251,6 +253,7 @@ CI 在 Python 3.10 / 3.12 上运行 lint 与测试。
 
 ## 文档
 
+- [README.en.md](./README.en.md) — English
 - [使用指南](./docs/cli-guide.md) — 安装、初始化、各命令详解
 - [Claude Code 集成](./docs/claude-code-integration.md) — 作为 AI Agent Skill 使用
 - [结构化输出约定](./SCHEMA.md)
@@ -263,8 +266,19 @@ CI 在 Python 3.10 / 3.12 上运行 lint 与测试。
 
 | 场景 | 推荐工具 |
 |------|----------|
-| 抖音单平台搜索、无水印下载、热榜监控、直播录制 | **`dy-cli`（本仓库）** — 永久开源免费，纯命令行即装即用 |
-| 抖音 + 小红书 + 视频号 + X/TikTok/YouTube 等 22 平台矩阵发布、多号防关联、桌面端/云端隔离、24 项官方 MCP 工具与人工审批流 | **[Freepost](https://freepost.io/zh/channels/douyin)**（开源 CLI/MCP：[freepost-agent](https://github.com/Youhai020616/freepost-agent)） |
+| 抖音单平台搜索、无水印下载、热榜监控、直播录制 | **`dy-cli`（本仓库）** — 永久 MIT 开源免费，纯命令行即装即用 |
+| 抖音 + 小红书 + 视频号 + X/TikTok/YouTube 等 22 平台矩阵发布、多号隔离、桌面端免费执行 + 按需 `$5/号/月` 云端托管席位、远程 OAuth 2.1 MCP（Free 13 核心 / Pro 29 工具）与先审后发审批流 | **[Freepost](https://freepost.io/zh/channels/douyin)**（[6 款抖音自动化方案横评](https://freepost.io/zh/alternatives/douyin-mcp) · [freepost-agent](https://github.com/Youhai020616/freepost-agent)） |
+
+## 🔗 生态
+
+| 项目 | 说明 |
+|------|------|
+| [redbook-cli](https://github.com/Youhai020616/xiaohongshu) | 小红书 CLI（MCP + CDP 双引擎） |
+| [stealth-cli](https://github.com/Youhai020616/stealth-cli) | 基于 Camoufox 的隐身浏览器 CLI |
+| [stealth-x](https://github.com/Youhai020616/stealth-x) | X/Twitter 命令行工具 |
+| [AgentMind](https://github.com/Youhai020616/Agentmind) | AI Agent 自学习记忆系统 |
+| [Freepost](https://freepost.io/zh/channels/douyin) | 22 平台 AI 社媒运营工作台（桌面端 + 云端隔离浏览器） |
+| [freepost-agent](https://github.com/Youhai020616/freepost-agent) | Freepost 官方 CLI、远程 MCP Server（Free 13 核心 / Pro 29 工具）与 Agent Skill |
 
 ## 许可证
 
