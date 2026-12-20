@@ -70,12 +70,23 @@ def search(keyword, sort, pub_time, search_type, count, account, as_json, output
     finally:
         client.close()
 
+    # Extract results based on search type
+    data_list = result.get("data", []) if isinstance(result, dict) else []
+
+    if search_type != "user":
+        # 视频/图文搜索: data[].aweme_info — 在 --json-output 提前返回前也写入短索引缓存
+        videos = []
+        for item in data_list:
+            aweme_info = item.get("aweme_info") if isinstance(item, dict) else None
+            if aweme_info:
+                videos.append(aweme_info)
+
+        # 缓存索引 — 支持 dy read 1 / dy download 3（含 --json-output 模式）
+        save_index(videos)
+
     if as_json:
         print_json(result)
         return
-
-    # Extract results based on search type
-    data_list = result.get("data", [])
 
     if search_type == "user":
         # 用户搜索: 专用 endpoint 返回顶层 user_list[].user_info
@@ -98,16 +109,6 @@ def search(keyword, sort, pub_time, search_type, count, account, as_json, output
 
         _print_user_list(users, keyword=keyword)
     else:
-        # 视频搜索: data[].aweme_info
-        videos = []
-        for item in data_list:
-            aweme_info = item.get("aweme_info")
-            if aweme_info:
-                videos.append(aweme_info)
-
-        # 缓存索引 — 支持 dy read 1 / dy download 3
-        save_index(videos)
-
         if output:
             export_data(videos, output)
             return

@@ -8,7 +8,7 @@ import pytest
 from click.testing import CliRunner
 
 from dy_cli.main import cli
-from dy_cli.utils import config
+from dy_cli.utils import config, index_cache
 from dy_cli.utils.envelope import ERROR_CODES
 
 runner = CliRunner()
@@ -21,6 +21,7 @@ def isolated_home(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "CONFIG_DIR", cfg_dir)
     monkeypatch.setattr(config, "CONFIG_FILE", os.path.join(cfg_dir, "config.json"))
     monkeypatch.setattr(config, "COOKIES_DIR", os.path.join(cfg_dir, "cookies"))
+    monkeypatch.setattr(index_cache, "INDEX_FILE", os.path.join(cfg_dir, "index_cache.json"))
     return cfg_dir
 
 
@@ -90,6 +91,65 @@ class TestSuccessEnvelope:
         assert result.exit_code == 0, result.output
         env = _parse_stdout(result)
         assert env["data"] == []
+
+    def test_search_json_output_populates_index_cache(self, isolated_home, monkeypatch):
+        from dy_cli.commands import search as search_cmd
+
+        class FakeAPI:
+            @classmethod
+            def from_config(cls, account=None):
+                return cls()
+
+            def search(self, **_):
+                return {
+                    "data": [
+                        {
+                            "aweme_info": {
+                                "aweme_id": "7400000000000000001",
+                                "desc": "AI 工作流实测",
+                                "author": {"nickname": "alice", "sec_uid": "MS4wLjAB_alice"},
+                            }
+                        }
+                    ]
+                }
+
+            def close(self):
+                pass
+
+        monkeypatch.setattr(search_cmd, "DouyinAPIClient", FakeAPI)
+        result = runner.invoke(cli, ["search", "AI", "--json-output"])
+        assert result.exit_code == 0, result.output
+        env = _parse_stdout(result)
+        assert env["ok"] is True
+        assert env["data"]["data"][0]["aweme_info"]["aweme_id"] == "7400000000000000001"
+        cached = index_cache.get_by_index(1)
+        assert cached is not None
+        assert cached["aweme_id"] == "7400000000000000001"
+        assert cached["author"] == "alice"
+
+    def test_search_user_json_output_preserves_existing_video_index(self, isolated_home, monkeypatch):
+        from dy_cli.commands import search as search_cmd
+
+        index_cache.save_index([{"aweme_id": "7400000000000000099", "desc": "old", "author": "bob"}])
+
+        class FakeAPI:
+            @classmethod
+            def from_config(cls, account=None):
+                return cls()
+
+            def search(self, **_):
+                return {"user_list": [{"user_info": {"nickname": "creator_a", "sec_uid": "MS4w_a"}}]}
+
+            def close(self):
+                pass
+
+        monkeypatch.setattr(search_cmd, "DouyinAPIClient", FakeAPI)
+        result = runner.invoke(cli, ["search", "creator", "--type", "user", "--json-output"])
+        assert result.exit_code == 0, result.output
+        env = _parse_stdout(result)
+        assert env["ok"] is True
+        assert env["data"]["user_list"][0]["user_info"]["nickname"] == "creator_a"
+        assert index_cache.get_by_index(1)["aweme_id"] == "7400000000000000099"
 
 
 class TestStderrForProgress:
